@@ -1,0 +1,21 @@
+{
+  "id": "tokoku:meja_simple",
+  "label": "Meja Simple",
+  "parameters": [
+    {
+      "key": "width",
+      "type": "Decimal",
+      "label": "Lebar (mm)",
+      "defaultValue": 1200,
+      "validGroups": [{ "values": [1000, 1200, 1600] }]
+    },
+    {
+      "key": "color",
+      "type": "Enum",
+      "label": "Warna",
+      "defaultValue": "oak",
+      "validGroups": [{ "values": ["oak", "walnut", "white"] }]
+    }
+  ],
+  "geometry": "depth = 600;\nthickness = 30;\nlegSize = 50;\nlegHeight = 720;\n\nAddCube(Vector3f{width, depth, thickness});\nMoveMatrixBy(Vector3f{0, 0, legHeight});\nSetObjSurface('tokoku:' + color);\n\nAddExternalMesh('tokoku:meja_kaki', Vector3f{50, 50, 720}, Vector3f{-25, -25, 0});\nMoveMatrixBy(Vector3f{legSize / 2, legSize / 2, 0});\nSetObjSurface('tokoku:' + color);\n\nAddExternalMesh('tokoku:meja_kaki', Vector3f{50, 50, 720}, Vector3f{-25, -25, 0});\nMoveMatrixBy(Vector3f{width - legSize / 2, legSize / 2, 0});\nSetObjSurface('tokoku:' + color);\n\nAddExternalMesh('tokoku:meja_kaki', Vector3f{50, 50, 720}, Vector3f{-25, -25, 0});\nMoveMatrixBy(Vector3f{legSize / 2, depth - legSize / 2, 0});\nSetObjSurface('tokoku:' + color);\n\nAddExternalMesh('tokoku:meja_kaki', Vector3f{50, 50, 720}, Vector3f{-25, -25, 0});\nMoveMatrixBy(Vector3f{width - legSize / 2, depth - legSize / 2, 0});\nSetObjSurface('tokoku:' + color);"
+}

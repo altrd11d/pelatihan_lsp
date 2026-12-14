@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Konfigurator Roomle</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; }
+  .layout { display: grid; grid-template-columns: 1fr 240px; gap: 16px; }
+  @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+  #configurator-container { width: 100%; height: 480px; background: #f3f3f3; border-radius: 8px; }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  select { width: 100%; padding: 10px; font-size: 16px; }
+  #status { font-size: 14px; color: #666; margin: 8px 0; }
+  pre { background: #1e1e1e; color: #9cdcfe; padding: 12px; border-radius: 8px; overflow: auto; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1 id="judul"></h1>
+  <div id="status">Memuat konfigurator...</div>
+
+  <div class="layout">
+    <!-- Roomle 3D akan muncul di sini -->
+    <div id="configurator-container"></div>
+
+    <!-- Dropdown dibuat otomatis oleh app.js -->
+    <div id="form"></div>
+  </div>
+
+  <h3>Konfigurasi saat ini</h3>
+  <pre id="output"></pre>
+
+  <!-- type="module" wajib karena app.js memakai import -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
