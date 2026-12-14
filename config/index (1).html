@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Konfigurator Roomle</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 520px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  select { width: 100%; padding: 10px; font-size: 16px; }
+  #preview { height: 140px; background: #f3f3f3; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; padding: 12px; margin: 16px 0; }
+  #meja { height: 60px; border-radius: 4px; transition: all .3s; }
+  pre { background: #1e1e1e; color: #9cdcfe; padding: 12px; border-radius: 8px; overflow: auto; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1 id="judul"></h1>
+
+<div id="preview"><div id="meja"></div></div>
+<div id="form"></div>
+
+<h3>Konfigurasi saat ini</h3>
+<pre id="output"></pre>
+
+<!-- Tempat embed Roomle nanti (ganti preview 2D di atas) -->
+<div id="roomle-container"></div>
+
+<script>
+// Data komponen (sama dengan JSON contoh sebelumnya)
+const komponen = {
+  id: "tokoku:meja_simple",
+  label: "Meja Simple",
+  parameters: [
+    { key: "width", type: "Decimal", label: "Lebar (m)", defaultValue: 1.2,
+      validGroups: [{ values: [1.0, 1.2, 1.6] }] },
+    { key: "color", type: "Enum", label: "Warna", defaultValue: "oak",
+      validGroups: [{ values: ["oak", "walnut", "white"] }] }
+  ]
+};
+
+const warnaHex = { oak: "#c8a165", walnut: "#5b3a29", white: "#f5f5f5" };
+const config = {};
+
+function render() {
+  document.getElementById("judul").textContent = komponen.label;
+  const form = document.getElementById("form");
+
+  komponen.parameters.forEach(p => {
+    config[p.key] = p.defaultValue;
+
+    const wrap = document.createElement("div");
+    wrap.className = "field";
+    wrap.innerHTML = `<label for="${p.key}">${p.label}</label>`;
+
+    const sel = document.createElement("select");
+    sel.id = p.key;
+    p.validGroups[0].values.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      if (v === p.defaultValue) opt.selected = true;
+      sel.appendChild(opt);
+    });
+
+    sel.addEventListener("change", () => {
+      config[p.key] = p.type === "Decimal" ? parseFloat(sel.value) : sel.value;
+      update();
+    });
+
+    wrap.appendChild(sel);
+    form.appendChild(wrap);
+  });
+
+  update();
+}
+
+function update() {
+  // Preview 2D sederhana: lebar & warna mengikuti pilihan
+  const meja = document.getElementById("meja");
+  meja.style.width = (config.width * 180) + "px";
+  meja.style.background = warnaHex[config.color];
+  meja.style.border = "1px solid #999";
+
+  document.getElementById("output").textContent =
+    JSON.stringify({ item: komponen.id, parameters: config }, null, 2);
+
+  kirimKeRoomle(config);
+}
+
+// Hook ke Roomle SDK. Isi sesuai docs.roomle.com
+// (cara inisialisasi & nama method set parameter bisa berbeda per versi SDK).
+function kirimKeRoomle(cfg) {
+  // contoh pola umum (SESUAIKAN dengan docs):
+  // roomleConfigurator.setParameters(cfg);
+  console.log("Kirim ke Roomle:", komponen.id, cfg);
+}
+
+render();
+</script>
+</body>
+</html>
